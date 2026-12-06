@@ -1,4 +1,4 @@
-<!-- Admin Nav Bar -->
+<!-- Admin Navigation Bar -->
 <hr>
     <a href="dashboard.php">Home</a> |
     <a href="members.php">Members</a> |
@@ -9,4 +9,4 @@
 
 
 
-    <hr>
+<hr>
