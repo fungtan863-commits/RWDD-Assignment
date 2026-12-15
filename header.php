@@ -35,7 +35,7 @@
     }
 
     .site-header__logo {
-        height: 58px;
+        height: 60px;
         width: auto;
         max-width: calc(100% - 140px);
         object-fit: contain;
@@ -46,18 +46,18 @@
     /* Phone mode (430px and below) */
     @media (max-width: 430px) {
         .site-header {
-            height: 60px;
-            padding: 8px 16px;
+            height: 85px;
+            padding: 8px 14px;
         }
 
         .site-header__profile {
-            right: 16px;
-            width: 38px;
-            height: 38px;
+            right: 14px;
+            width: 69px;
+            height: 69px;
         }
 
         .site-header__logo {
-            height: 40px;
+            height: 69px;
             max-width: calc(100% - 120px);
         }
     }
