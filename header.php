@@ -1,0 +1,78 @@
+<style>
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .site-header,
+    .site-header * {
+        box-sizing: border-box;
+    }
+
+    /* Desktop mode (above 430px) */
+    .site-header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: #95d5b2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 80px;
+        padding: 10px 32px;
+    }
+
+    .site-header__profile {
+        position: absolute;
+        right: 32px;
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        display: block;
+    }
+
+    .site-header__logo {
+        height: 58px;
+        width: auto;
+        max-width: calc(100% - 140px);
+        object-fit: contain;
+        display: block;
+        border-radius: 4px;
+    }
+
+    /* Phone mode (430px and below) */
+    @media (max-width: 430px) {
+        .site-header {
+            height: 60px;
+            padding: 8px 16px;
+        }
+
+        .site-header__profile {
+            right: 16px;
+            width: 38px;
+            height: 38px;
+        }
+
+        .site-header__logo {
+            height: 40px;
+            max-width: calc(100% - 120px);
+        }
+    }
+</style>
+
+<header class="site-header">
+    <img
+        class="site-header__profile"
+        src="images/user-profile.png"
+        alt="User Profile"
+    >
+    <img
+        class="site-header__logo"
+        src="images/logo.png"
+        alt="APU GreenCommute - APIIT Education Group"
+    >
+</header>
+
