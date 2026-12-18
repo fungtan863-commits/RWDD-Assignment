@@ -15,14 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['log_id'], $_POST['act
         $points_earned = max(10, (int) round($co2_saved * 10));
 
         $update_log = "UPDATE Commute_Logs
-                       SET status = 'Approved'
+                       SET status = 'Approved',
                        verifier_id = $verifier_id,
                        verifier_notes = '$notes'
                        WHERE log_id = $log_id";
 
         if (mysqli_query($conn, $update_log)){
             $update_points = "UPDATE Users 
-                              SET grren_points = green_points + $points_earned
+                              SET green_points = green_points + $points_earned
                               WHERE user_id = $user_id";
             mysqli_query($conn, $update_points);
         }
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['log_id'], $_POST['act
                          verifier_id = $verifier_id,
                          verifier_notes = '$notes'
                         WHERE log_id = $log_id";
-        mysqli_query(($conn, $update_log);)
+        mysqli_query($conn, $update_log);
     }
 
     mysqli_close($conn);
