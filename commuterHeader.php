@@ -179,7 +179,7 @@
         <a class="commuter-header__logo-link" href="commuter_index.php" aria-label="APU GreenCommute Home">
             <img
                 class="commuter-header__logo"
-                src="assets/images/apu-greencommute-logo.jpg"
+                src="images/logo.png"
                 alt="APU GreenCommute - APIIT Education Group"
             >
         </a>
@@ -214,7 +214,7 @@
             <a class="commuter-header__profile-link" href="profile.php" aria-label="User Profile">
                 <img
                     class="commuter-header__profile"
-                    src="assets/images/user-profile.png"
+                    src="images/user-profile.png"
                     alt="User Profile"
                 >
             </a>
