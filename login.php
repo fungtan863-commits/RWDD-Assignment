@@ -32,7 +32,7 @@
                 $_SESSION['email'] = $row['email'];
                 $_SESSION['userid'] = $row['user_id'];
                 $_SESSION['name'] = $row['first_name'] . " " . $row['last_name'];
-                $_SESSION['role'] = $row['role']
+                $_SESSION['role'] = $row['role'];
 
                 header("Location: index.php");
             }else{
@@ -41,7 +41,7 @@
 
 
         }
-        mysqli_close($_conn);
+        mysqli_close($conn);
     ?>
 
 </body>
