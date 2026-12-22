@@ -1,4 +1,3 @@
-
 <style>
     html,
     body {
@@ -27,9 +26,9 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 12px;
         min-height: 80px;
-        padding: 10px 32px;
+        padding: 10px 20px;
     }
 
     .commuter-header__logo-link,
@@ -52,19 +51,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px 8px;
+        flex-wrap: nowrap;
+        gap: 4px;
         flex: 1 1 auto;
         min-width: 0;
+        overflow-x: auto;
     }
 
     .commuter-header__link {
         color: #143628;
         text-decoration: none;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         line-height: 1.2;
-        padding: 8px 11px;
+        padding: 8px 9px;
         border-radius: 6px;
         white-space: nowrap;
         transition: background-color 0.18s ease, color 0.18s ease;
