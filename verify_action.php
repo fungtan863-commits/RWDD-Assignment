@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'dbcon.php';
+include 'dbconn.php';
 
 if($_SERVER['REQUEST_METHOD'] !== 'POST'){
     header('Location: verifier_dashboard.php');

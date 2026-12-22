@@ -1,7 +1,6 @@
 <?php
 session_start();
-require_once 'dbcon.php';
-include 'dbconn.php'; 
+require_once 'dbconn.php';
 
 if (empty($_SESSION['account_id'])) {
     header('Location: login.php');
