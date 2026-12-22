@@ -118,6 +118,7 @@
     </style>
 </head>
 <body>
+    <?php require_once __DIR__ . '/navRole.php'; ?>
     <main class="container">
         <h1>About Us</h1>
         <section class="team-grid" aria-label="Team Members">
