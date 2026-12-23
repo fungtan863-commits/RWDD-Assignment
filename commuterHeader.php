@@ -1,3 +1,17 @@
+<?php
+/**
+ * Commuter Site Header Component
+ *
+ * Renders the top navigation bar for Commuter users:
+ *   - Left:   APU GreenCommute logo
+ *   - Center: Commuter navigation hyperlinks (collapses into a menu drawer <= 430px)
+ *   - Right:  User profile icon
+ *
+ * Breakpoint:
+ *   - Phone mode:   <= 430px
+ *   - Desktop mode: >= 431px
+ */
+?>
 <style>
     html,
     body {
@@ -130,6 +144,10 @@
         outline: none;
     }
 
+    .commuter-header__quick-actions {
+        display: none;
+    }
+
     /* Phone mode (430px and below) */
     @media (max-width: 430px) {
         .commuter-header__bar {
@@ -150,6 +168,34 @@
 
         .commuter-header__toggle {
             display: inline-flex;
+        }
+
+        .commuter-header__quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            width: 100%;
+            padding: 8px 14px 12px;
+            background-color: #95d5b2;
+            border-top: 1px solid rgba(20, 54, 40, 0.15);
+        }
+
+        .commuter-header__quick-actions .commuter-header__link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13px;
+            padding: 10px 8px;
+            background-color: rgba(255, 255, 255, 0.45);
+            border: 1.5px solid rgba(20, 54, 40, 0.25);
+            border-radius: 8px;
+            white-space: normal;
+        }
+
+        .commuter-header__quick-actions .commuter-header__link:hover,
+        .commuter-header__quick-actions .commuter-header__link:focus-visible {
+            background-color: rgba(20, 54, 40, 0.14);
         }
 
         .commuter-header__nav {
@@ -185,12 +231,12 @@
         </a>
 
         <nav id="commuter-nav" class="commuter-header__nav" aria-label="Commuter navigation">
-            <a class="commuter-header__link" href="book_ride.php">Book a Ride</a>
-            <a class="commuter-header__link" href="trip_history.php">Trip History</a>
-            <a class="commuter-header__link" href="redeem_shop.php">Redeem Shop</a>
-            <a class="commuter-header__link" href="achievements.php">Achievements/Badges</a>
+            <a class="commuter-header__link commuter-header__link--primary" href="book_ride.php">Book a Ride</a>
+            <a class="commuter-header__link commuter-header__link--primary" href="trip_history.php">Trip History</a>
+            <a class="commuter-header__link commuter-header__link--primary" href="redeem_shop.php">Redeem Shop</a>
+            <a class="commuter-header__link commuter-header__link--primary" href="achievements.php">Achievements/Badges</a>
             <a class="commuter-header__link" href="total_saved.php">Total Saved</a>
-            <a class="commuter-header__link" href="driver_login.php">Login as Driver</a>
+            <a class="commuter-header__link" href="login.php">Login as Driver</a>
             <a class="commuter-header__link" href="driver_register.php">Register as Driver</a>
             <a class="commuter-header__link" href="aboutus.php">About Us</a>
             <a class="commuter-header__link commuter-header__link--danger" href="signout.php">Sign Out</a>
@@ -220,6 +266,8 @@
             </a>
         </div>
     </div>
+
+    <div class="commuter-header__quick-actions" aria-label="Quick actions"></div>
 </header>
 
 <script>
@@ -229,19 +277,32 @@
 
         const toggle = header.querySelector('.commuter-header__toggle');
         const nav = header.querySelector('#commuter-nav');
-        if (!toggle || !nav) return;
+        const quickActions = header.querySelector('.commuter-header__quick-actions');
+        if (!toggle || !nav || !quickActions) return;
 
-        // Move nav outside the flex bar on phone widths so it drops cleanly below the top bar
+        // Move nav outside the flex bar and show the 4 primary links as buttons underneath on phone widths
         const bar = header.querySelector('.commuter-header__bar');
         const rightGroup = header.querySelector('.commuter-header__right');
+        const primaryLinks = Array.from(nav.querySelectorAll('.commuter-header__link--primary'));
         const mq = window.matchMedia('(max-width: 430px)');
 
         function syncNavPlacement(e) {
             if (e.matches) {
+                primaryLinks.forEach(function (link) {
+                    if (link.parentElement !== quickActions) {
+                        quickActions.appendChild(link);
+                    }
+                });
                 if (nav.parentElement !== header) {
                     header.appendChild(nav);
                 }
             } else {
+                const firstSecondary = nav.querySelector('.commuter-header__link:not(.commuter-header__link--primary)');
+                primaryLinks.forEach(function (link) {
+                    if (link.parentElement !== nav) {
+                        nav.insertBefore(link, firstSecondary);
+                    }
+                });
                 if (nav.parentElement !== bar) {
                     bar.insertBefore(nav, rightGroup);
                 }
