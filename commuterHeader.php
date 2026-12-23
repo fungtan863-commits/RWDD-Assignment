@@ -192,7 +192,7 @@
             <a class="commuter-header__link" href="total_saved.php">Total Saved</a>
             <a class="commuter-header__link" href="driver_login.php">Login as Driver</a>
             <a class="commuter-header__link" href="driver_register.php">Register as Driver</a>
-            <a class="commuter-header__link" href="about_us.php">About Us</a>
+            <a class="commuter-header__link" href="aboutus.php">About Us</a>
             <a class="commuter-header__link commuter-header__link--danger" href="signout.php">Sign Out</a>
         </nav>
 
