@@ -1,17 +1,3 @@
-<?php
-/**
- * Commuter Site Header Component
- *
- * Renders the top navigation bar for Commuter users:
- *   - Left:   APU GreenCommute logo
- *   - Center: Commuter navigation hyperlinks (collapses into a menu drawer <= 430px)
- *   - Right:  User profile icon
- *
- * Breakpoint:
- *   - Phone mode:   <= 430px
- *   - Desktop mode: >= 431px
- */
-?>
 <style>
     html,
     body {
