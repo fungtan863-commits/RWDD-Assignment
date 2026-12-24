@@ -139,7 +139,6 @@ try {
     $dbError = 'Unable to load live ride data right now. Please verify your database connection.';
 }
 
-// Prepare JSON payload safely for JavaScript charts
 $chartPayload = [
     'labels'     => $monthLabels,
     'co2'        => array_values($co2Monthly),
