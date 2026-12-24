@@ -744,5 +744,6 @@ $chartJson = json_encode(
             window.addEventListener('scroll', hideTooltip, { passive: true });
         })();
     </script>
+    <?php include 'footer.php'?>
 </body>
 </html>

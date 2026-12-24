@@ -23,6 +23,7 @@
         margin-top: 32px;
         font-family: Verdana, Geneva, Tahoma, sans-serif;
         color: #333;
+        background-color: white;
     }
     .gc-footer hr{
         border: 0;
