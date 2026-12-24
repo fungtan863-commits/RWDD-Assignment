@@ -1,5 +1,12 @@
 <?php
 session_start();
+
+// Only a logged-in user can see this page, and only their own data.
+if (empty($_SESSION['account_id'])) {
+    http_response_code(401);
+    exit('Please log in to see this page.');
+}
+$accountId = (int) $_SESSION['account_id'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -112,9 +119,6 @@ session_start();
 </head>
 <body>
 <?php
-include 'navRole.php';
-// Uses the logged-in account if there is one, otherwise account 1 for testing.
-$accountId = (int) ($_SESSION['account_id'] ?? 1);
 
 // 0 means "all". Anything that is not a sensible number is treated as 0.
 $month = filter_input(INPUT_GET, 'month', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]) ?: 0;
@@ -244,6 +248,5 @@ try {
             });
         });
     </script>
-    <?php include 'footer.php';?>
 </body>
 </html>

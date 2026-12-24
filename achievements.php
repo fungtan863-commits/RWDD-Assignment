@@ -1,6 +1,13 @@
 <?php
 session_start();
 
+// Only a logged-in user can see this page, and only their own data.
+if (empty($_SESSION['account_id'])) {
+    http_response_code(401);
+    exit('Please log in to see this page.');
+}
+$accountId = (int) $_SESSION['account_id'];
+
 // Escape text before printing it into HTML.
 function e(?string $text): string
 {
@@ -116,9 +123,6 @@ function e(?string $text): string
 </head>
 <body>
 <?php
-include 'navRole.php';
-// Uses the logged-in account if there is one, otherwise account 1 for testing.
-$accountId = (int) ($_SESSION['account_id'] ?? 1);
 
 $achievements = [];
 $error = '';
@@ -167,6 +171,5 @@ try {
             </ul>
         <?php endif; ?>
     </main>
-    <?php include 'footer.php';?>
 </body>
 </html>
