@@ -38,7 +38,11 @@ $activeRole = strtoupper(trim((string) $rawRole));
 $layout = $roleLayouts[$activeRole] ?? $guestLayout;
 
 // 4. Safely include header and navigation files if they exist
-$loadPartial = static function (string $filePath, string $label): void {
+$loadPartial = static function (?string $filePath, string $label): void {
+    if ($filePath === null || $filePath === '') {
+        return;
+    }
+
     if (is_file($filePath) && is_readable($filePath)) {
         require_once $filePath;
     } else {
@@ -50,7 +54,7 @@ $loadPartial = static function (string $filePath, string $label): void {
 
 <div class="role-shell" data-active-role="<?php echo htmlspecialchars($activeRole ?: 'GUEST', ENT_QUOTES, 'UTF-8'); ?>">
     <?php
-        $loadPartial($layout['header'], 'header');
-        $loadPartial($layout['nav'], 'navigation');
+        $loadPartial($layout['header'] ?? null, 'header');
+        $loadPartial($layout['nav'] ?? null, 'navigation');
     ?>
 </div>
