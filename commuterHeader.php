@@ -221,7 +221,7 @@
             <a class="commuter-header__link commuter-header__link--primary" href="trip_history.php">Trip History</a>
             <a class="commuter-header__link commuter-header__link--primary" href="redeem_shop.php">Redeem Shop</a>
             <a class="commuter-header__link commuter-header__link--primary" href="achievements.php">Achievements/Badges</a>
-            <a class="commuter-header__link" href="total_saved.php">Total Saved</a>
+            <a class="commuter-header__link" href="totalsaved.php">Total Saved</a>
             <a class="commuter-header__link" href="login.php">Login as Driver</a>
             <a class="commuter-header__link" href="driver_register.php">Register as Driver</a>
             <a class="commuter-header__link" href="aboutus.php">About Us</a>
