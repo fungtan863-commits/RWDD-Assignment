@@ -119,7 +119,7 @@ $accountId = (int) $_SESSION['account_id'];
 </head>
 <body>
 <?php
-
+include 'navRole.php';
 // 0 means "all". Anything that is not a sensible number is treated as 0.
 $month = filter_input(INPUT_GET, 'month', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]) ?: 0;
 $year = filter_input(INPUT_GET, 'year', FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]) ?: 0;
@@ -248,5 +248,6 @@ try {
             });
         });
     </script>
+    <?php 'footer.php';?>
 </body>
 </html>

@@ -123,7 +123,7 @@ function e(?string $text): string
 </head>
 <body>
 <?php
-
+include 'navRole.php';
 $achievements = [];
 $error = '';
 
@@ -171,5 +171,6 @@ try {
             </ul>
         <?php endif; ?>
     </main>
+    <?php include 'footer.php';?>
 </body>
 </html>
