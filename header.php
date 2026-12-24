@@ -10,6 +10,12 @@
         box-sizing: border-box;
     }
 
+    .site-header a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
     /* Desktop mode (above 430px) */
     .site-header {
         position: sticky;
@@ -64,11 +70,13 @@
 </style>
 
 <header class="site-header">
-    <a href="profile.php"><img
+    <a href="profile.php">
+        <img
         class="site-header__profile"
         src="images/user-profile.png"
         alt="User Profile"
-    ></a>
+    >
+</a>
    
     <img
         class="site-header__logo"
