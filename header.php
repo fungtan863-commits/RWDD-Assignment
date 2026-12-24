@@ -64,11 +64,12 @@
 </style>
 
 <header class="site-header">
-    <img
+    <a href="profile.php"><img
         class="site-header__profile"
         src="images/user-profile.png"
         alt="User Profile"
-    >
+    ></a>
+   
     <img
         class="site-header__logo"
         src="images/logo.png"

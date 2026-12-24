@@ -208,7 +208,7 @@
 
 <header class="commuter-header">
     <div class="commuter-header__bar">
-        <a class="commuter-header__logo-link" href="commuter_index.php" aria-label="APU GreenCommute Home">
+        <a class="commuter-header__logo-link" href="stdhomepage.php" aria-label="APU GreenCommute Home">
             <img
                 class="commuter-header__logo"
                 src="images/logo.png"
