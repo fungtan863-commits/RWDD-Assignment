@@ -14,32 +14,6 @@ ob_start();
 require_once __DIR__ . '/dbconn.php';
 ob_end_clean();
 
-const CSS = <<<'STYLE'
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Segoe UI", system-ui, sans-serif; background: #fff; color: #16324a; line-height: 1.5; }
-
-/* Desktop mode (wider than 430px) */
-main { max-width: 720px; margin: 0 auto; padding: 32px 24px; }
-h1 { font-size: 1.75rem; margin-bottom: 20px; }
-iframe { display: block; width: 100%; height: 360px; border: 0; border-radius: 12px; margin-bottom: 16px; }
-.card { background: #F0F8FF; border: 1px solid #d3e6f7; border-radius: 12px; padding: 20px; }
-label, dt { display: block; color: #4a6478; margin-top: 12px; }
-input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #9bbbd6; border-radius: 8px; background: #fff; }
-dd { font-weight: 600; overflow-wrap: anywhere; }
-button { width: 100%; margin-top: 20px; padding: 12px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; cursor: pointer; }
-.confirm { background: #9bd46a; color: #14300a; }
-.cancel { background: #c11e38; color: #fff; }
-.notice { font-weight: 600; margin-bottom: 12px; }
-
-/* Mobile view (430px and below) */
-@media (max-width: 430px) {
-    main { padding: 20px 12px; }
-    h1 { font-size: 1.375rem; }
-    iframe { height: 240px; }
-    .card { padding: 14px; }
-}
-STYLE;
-
 // Which page belongs to which status.
 const PAGES = [
     'REQUESTING' => 'rideRequest.php',
@@ -83,10 +57,43 @@ function mapUrl(string $from, string $to): string
 
 function pageTop(string $title): void
 {
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>' . e($title) . '</title><style>' . CSS . '</style></head>'
-        . '<body><main><h1>' . e($title) . '</h1>';
+    ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($title) ?></title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Segoe UI", system-ui, sans-serif; background: #fff; color: #16324a; line-height: 1.5; }
+
+        /* Desktop mode (wider than 430px) */
+        main { max-width: 720px; margin: 0 auto; padding: 32px 24px; }
+        h1 { font-size: 1.75rem; margin-bottom: 20px; }
+        iframe { display: block; width: 100%; height: 360px; border: 0; border-radius: 12px; margin-bottom: 16px; }
+        .card { background: #F0F8FF; border: 1px solid #d3e6f7; border-radius: 12px; padding: 20px; }
+        label, dt { display: block; color: #4a6478; margin-top: 12px; }
+        input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #9bbbd6; border-radius: 8px; background: #fff; }
+        dd { font-weight: 600; overflow-wrap: anywhere; }
+        button { width: 100%; margin-top: 20px; padding: 12px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; cursor: pointer; }
+        .confirm { background: #9bd46a; color: #14300a; }
+        .cancel { background: #c11e38; color: #fff; }
+        .notice { font-weight: 600; margin-bottom: 12px; }
+
+        /* Mobile view (430px and below) */
+        @media (max-width: 430px) {
+            main { padding: 20px 12px; }
+            h1 { font-size: 1.375rem; }
+            iframe { height: 240px; }
+            .card { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1><?= e($title) ?></h1>
+    <?php
 }
 
 // When the browser requests this file itself, reply with the status as JSON.
