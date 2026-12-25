@@ -277,7 +277,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group">
                 <label for="phone_number">Phone Number</label>
                 <input type="tel" id="phone_number" name="phone_number" autocomplete="tel"
-                    placeholder="011-33268380" pattern="01[0-9]-[0-9]{8}"
+                    placeholder="011-XXXXXXXX" pattern="01[0-9]-[0-9]{8}"
                     title="Use the format 011-33268380" value="<?php echo htmlspecialchars($phoneNumber, ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
 
