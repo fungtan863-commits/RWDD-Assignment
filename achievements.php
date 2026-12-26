@@ -137,6 +137,11 @@ try {
           WHERE ua.account_id = ?
           ORDER BY ua.awarded_at DESC'
     );
+    
+    <p>Points earned: 
+    <strong><?= e($row['points_reward']) ?> points</strong>
+    </p>
+
     $stmt->bind_param('i', $accountId);
     $stmt->execute();
     $achievements = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
