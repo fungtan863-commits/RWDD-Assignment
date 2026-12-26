@@ -12,7 +12,7 @@ $stmt = $conn->prepare(
 $stmt->bind_param('i', $accountId);
 $stmt->execute();
 if ($active = $stmt->get_result()->fetch_assoc()) {
-    go(PAGES[$active['ride_status']] . '?id=' . $active['ride_id']);
+    go('ride_status.php?id=' . $active['ride_id']);
 }
 
 $error = '';
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             $stmt->bind_param('issi', $accountId, $pickup, $destination, $people);
             $stmt->execute();
-            go('rideRequest.php?id=' . $conn->insert_id);
+            go('ride_status.php?id=' . $conn->insert_id);
         } catch (mysqli_sql_exception $ex) {
             error_log($ex->getMessage());
             $error = $ex->getCode() === 1452

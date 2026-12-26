@@ -1,5 +1,5 @@
 <?php
-// Checks the ride status for AJAX, and holds the code shared by the ride pages.
+// One page for every stage of a ride. Add &check=1 to get the status as JSON for AJAX.
 session_start();
 
 if (empty($_SESSION['account_id'])) {
@@ -14,12 +14,12 @@ ob_start();
 require_once __DIR__ . '/dbconn.php';
 ob_end_clean();
 
-// Which page belongs to which status.
-const PAGES = [
-    'REQUESTING' => 'rideRequest.php',
-    'AWAITING'   => 'awaitingride.php',
-    'DRIVING'    => 'rideDriving.php',
-    'COMPLETED'  => 'rideComplete.php',
+// The page heading for each status.
+const TITLES = [
+    'REQUESTING' => 'Finding your ride',
+    'AWAITING'   => 'Your driver is on the way',
+    'DRIVING'    => 'On the way',
+    'COMPLETED'  => 'Ride completed',
 ];
 
 function e($text): string
@@ -96,23 +96,8 @@ function pageTop(string $title): void
     <?php
 }
 
-// When the browser requests this file itself, reply with the status as JSON.
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
-    session_write_close();
-    header('Content-Type: application/json');
-
-    $rideId = (int) ($_GET['id'] ?? 0);
-    $ride = findRide($conn, $rideId, $accountId);
-    $status = $ride['ride_status'] ?? '';
-
-    echo json_encode([
-        'status' => $status,
-        'page'   => isset(PAGES[$status]) ? PAGES[$status] . '?id=' . $rideId : 'bookaride.php',
-    ]);
-}
-
-// Draws rideRequest, awaitingride, rideDriving and rideComplete.
-function showRide(string $pageStatus): void
+// Draws the page for the ride's current status.
+function showRide(): void
 {
     global $conn, $accountId;
 
@@ -133,21 +118,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && hash_equals($_SESSION['token'], $_P
     if ($stmt->affected_rows === 1) {
         go('bookaride.php');
     }
-    go('rideDriving.php?id=' . $rideId); // Too late to cancel.
+    go('ride_status.php?id=' . $rideId); // Too late to cancel.
 }
 
-// Send the user to the page that matches the current status.
 $status = $ride['ride_status'];
-if ($status !== $pageStatus) {
-    go(isset(PAGES[$status]) ? PAGES[$status] . '?id=' . $rideId : 'bookaride.php');
+if (!isset(TITLES[$status])) {
+    go('bookaride.php'); // Canceled or unknown status.
 }
 
-pageTop([
-    'REQUESTING' => 'Finding your ride',
-    'AWAITING'   => 'Your driver is on the way',
-    'DRIVING'    => 'On the way',
-    'COMPLETED'  => 'Ride completed',
-][$status]);
+pageTop(TITLES[$status]);
 ?>
 <?php if ($status === 'COMPLETED'): ?>
     <p class="card">Your ride has been completed</p>
@@ -184,10 +163,10 @@ pageTop([
     // AJAX: check the status every 3 seconds without refreshing the page.
     async function checkStatus() {
         try {
-            const response = await fetch('ride_status.php?id=<?= $rideId ?>', { cache: 'no-store' });
+            const response = await fetch('ride_status.php?id=<?= $rideId ?>&check=1', { cache: 'no-store' });
             const data = await response.json();
             if (response.ok && data.status !== '<?= $status ?>') {
-                location.replace(data.page);
+                location.reload(); // The status changed, so draw the new stage.
                 return;
             }
         } catch (error) {
@@ -201,4 +180,16 @@ pageTop([
 </body>
 </html>
 <?php
+}
+
+// Runs only when the browser opens this file, not when bookaride.php includes it.
+if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    if (!isset($_GET['check'])) {
+        showRide();
+    } else {
+        session_write_close();
+        header('Content-Type: application/json');
+        $ride = findRide($conn, (int) ($_GET['id'] ?? 0), $accountId);
+        echo json_encode(['status' => $ride['ride_status'] ?? '']);
+    }
 }

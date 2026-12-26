@@ -82,6 +82,10 @@ function e(?string $text): string
             margin: 4px 0 8px;
         }
 
+        .details .points {
+            display: block;
+        }
+
         .details time {
             font-size: 0.875rem;
             color: #4a6478;
@@ -111,7 +115,8 @@ function e(?string $text): string
                 font-size: 1rem;
             }
 
-            .details p {
+            .details p,
+            .details .points {
                 font-size: 0.875rem;
             }
 
@@ -131,16 +136,14 @@ try {
     require_once __DIR__ . '/dbconn.php';
 
     $stmt = $conn->prepare(
-        'SELECT a.achievement_name, a.achievement_description, ua.awarded_at
+        'SELECT a.achievement_name, a.achievement_description, a.points_reward, ua.awarded_at
            FROM user_achievements ua
            JOIN achievements a ON a.achievement_id = ua.achievement_id
           WHERE ua.account_id = ?
           ORDER BY ua.awarded_at DESC'
     );
     
-    <p>Points earned: 
-    <strong><?= e($row['points_reward']) ?> points</strong>
-    </p>
+
 
     $stmt->bind_param('i', $accountId);
     $stmt->execute();
@@ -167,6 +170,7 @@ try {
                         <div class="details">
                             <h2><?= e($row['achievement_name']) ?></h2>
                             <p><?= e($row['achievement_description']) ?></p>
+                            <strong class="points"><?= (int) $row['points_reward'] ?> points rewarded</strong>
                             <time datetime="<?= $awarded->format('Y-m-d\TH:i') ?>">
                                 Awarded on <?= $awarded->format('j F Y, g:i A') ?>
                             </time>

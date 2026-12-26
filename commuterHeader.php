@@ -217,7 +217,7 @@
         </a>
 
         <nav id="commuter-nav" class="commuter-header__nav" aria-label="Commuter navigation">
-            <a class="commuter-header__link commuter-header__link--primary" href="book_ride.php">Book a Ride</a>
+            <a class="commuter-header__link commuter-header__link--primary" href="bookaride.php">Book a Ride</a>
             <a class="commuter-header__link commuter-header__link--primary" href="trip_history.php">Trip History</a>
             <a class="commuter-header__link commuter-header__link--primary" href="redeem_shop.php">Redeem Shop</a>
             <a class="commuter-header__link commuter-header__link--primary" href="achievements.php">Achievements/Badges</a>
