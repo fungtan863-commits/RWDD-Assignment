@@ -158,7 +158,7 @@ pageTop(TITLES[$status]);
 </main>
 <script>
 <?php if ($status === 'COMPLETED'): ?>
-    setTimeout(() => location.href = 'rideReviews.php?id=<?= $rideId ?>', 5000);
+    setTimeout(() => location.href = 'rideReview.php?id=<?= $rideId ?>', 5000);
 <?php else: ?>
     // AJAX: check the status every 3 seconds without refreshing the page.
     async function checkStatus() {
