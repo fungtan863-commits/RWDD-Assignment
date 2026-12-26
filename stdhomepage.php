@@ -1,154 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/navRole.php'; 
-// session_start();
-
-require_once __DIR__ . '/dbconn.php';
-
-// Active user account ID (falls back to account #1 for demo/assignment preview)
-$accountId = isset($_SESSION['account_id']) ? (int) $_SESSION['account_id'] : 1;
-
-// Build the 13-month window: last year's October through this year's October
-$now = new DateTimeImmutable('now');
-$thisYear = (int) $now->format('Y');
-$lastYear = $thisYear - 1;
-
-$rangeStart = new DateTimeImmutable(sprintf('%d-10-01 00:00:00', $lastYear));
-$rangeEnd   = new DateTimeImmutable(sprintf('%d-10-31 23:59:59', $thisYear));
-
-// Weekly window: rolling last 7 days (inclusive of today)
-$weekStart = $now->modify('-6 days')->setTime(0, 0, 0);
-$weekEnd   = $now->setTime(23, 59, 59);
-
-// Initialize monthly buckets (ensures all 13 months appear even with zero rides)
-$monthKeys   = [];
-$monthLabels = [];
-$co2Monthly  = [];
-$congMonthly = [];
-
-$cursor = $rangeStart;
-while ($cursor <= $rangeEnd) {
-    $key = $cursor->format('Y-m');
-    $monthKeys[]   = $key;
-    $monthLabels[] = $cursor->format("M 'y");
-    $co2Monthly[$key]  = 0.0;
-    $congMonthly[$key] = 0.0;
-    $cursor = $cursor->modify('+1 month');
-}
-
-// Default display values
-$userFullName     = 'Guest User';
-$weeklyCo2        = 0.0;
-$weeklyCongestion = 0.0;
-$yearlyCo2Total   = 0.0;
-$yearlyCongTotal  = 0.0;
-$dbError          = null;
-
-try {
-    if (!isset($conn) || !($conn instanceof mysqli)) {
-        throw new RuntimeException('Database connection ($conn) was not initialized by dbconn.php.');
-    }
-
-    mysqli_set_charset($conn, 'utf8mb4');
-
-    // 1. Fetch user's full name (first name + last name)
-    $userStmt = $conn->prepare(
-        'SELECT full_name
-         FROM accounts
-         WHERE account_id = ?
-         LIMIT 1'
-    );
-    if ($userStmt === false) {
-        throw new RuntimeException('Failed to prepare user query: ' . $conn->error);
-    }
-    $userStmt->bind_param('i', $accountId);
-    $userStmt->execute();
-    $userRow = $userStmt->get_result()->fetch_assoc();
-    $userStmt->close();
-
-    if ($userRow && !empty($userRow['full_name'])) {
-        $userFullName = trim((string) $userRow['full_name']);
-    }
-
-    // 2. Fetch weekly CO2 (kg) and congestion saved (minutes)
-    $weekStartStr = $weekStart->format('Y-m-d H:i:s');
-    $weekEndStr   = $weekEnd->format('Y-m-d H:i:s');
-
-    $weeklyStmt = $conn->prepare(
-        "SELECT
-            COALESCE(SUM(rv.co2_saved_kg), 0) AS weekly_co2,
-            COALESCE(SUM(rv.congestion_saved_minutes), 0) AS weekly_congestion
-         FROM ride_verifications rv
-         INNER JOIN ride_requests rr ON rv.ride_id = rr.ride_id
-         WHERE (rr.commuter_account_id = ? OR rr.driver_account_id = ?)
-           AND rv.verification_status = 'VERIFIED'
-           AND rv.verified_at >= ?
-           AND rv.verified_at <= ?"
-    );
-    if ($weeklyStmt === false) {
-        throw new RuntimeException('Failed to prepare weekly query: ' . $conn->error);
-    }
-    $weeklyStmt->bind_param('iiss', $accountId, $accountId, $weekStartStr, $weekEndStr);
-    $weeklyStmt->execute();
-    $weeklyRow = $weeklyStmt->get_result()->fetch_assoc();
-    $weeklyStmt->close();
-
-    if ($weeklyRow) {
-        $weeklyCo2        = (float) $weeklyRow['weekly_co2'];
-        $weeklyCongestion = (float) $weeklyRow['weekly_congestion'];
-    }
-
-    // 3. Fetch monthly CO2 and congestion saved (Oct last year – Oct this year)
-    $rangeStartStr = $rangeStart->format('Y-m-d H:i:s');
-    $rangeEndStr   = $rangeEnd->format('Y-m-d H:i:s');
-
-    $monthlyStmt = $conn->prepare(
-        "SELECT
-            DATE_FORMAT(rv.verified_at, '%Y-%m') AS month_key,
-            COALESCE(SUM(rv.co2_saved_kg), 0) AS total_co2,
-            COALESCE(SUM(rv.congestion_saved_minutes), 0) AS total_congestion
-         FROM ride_verifications rv
-         INNER JOIN ride_requests rr ON rv.ride_id = rr.ride_id
-         WHERE (rr.commuter_account_id = ? OR rr.driver_account_id = ?)
-           AND rv.verification_status = 'VERIFIED'
-           AND rv.verified_at >= ?
-           AND rv.verified_at <= ?
-         GROUP BY DATE_FORMAT(rv.verified_at, '%Y-%m')
-         ORDER BY month_key ASC"
-    );
-    if ($monthlyStmt === false) {
-        throw new RuntimeException('Failed to prepare monthly query: ' . $conn->error);
-    }
-    $monthlyStmt->bind_param('iiss', $accountId, $accountId, $rangeStartStr, $rangeEndStr);
-    $monthlyStmt->execute();
-    $monthlyResult = $monthlyStmt->get_result();
-
-    while ($row = $monthlyResult->fetch_assoc()) {
-        $key = (string) $row['month_key'];
-        if (array_key_exists($key, $co2Monthly)) {
-            $co2Monthly[$key]  = round((float) $row['total_co2'], 2);
-            $congMonthly[$key] = round((float) $row['total_congestion'], 2);
-        }
-    }
-    $monthlyStmt->close();
-
-    $yearlyCo2Total  = array_sum($co2Monthly);
-    $yearlyCongTotal = array_sum($congMonthly);
-} catch (Throwable $e) {
-    error_log('Homepage.php database error: ' . $e->getMessage());
-    $dbError = 'Unable to load live ride data right now. Please verify your database connection.';
-}
-
-$chartPayload = [
-    'labels'     => $monthLabels,
-    'co2'        => array_values($co2Monthly),
-    'congestion' => array_values($congMonthly),
-    'rangeText'  => sprintf('Oct %d – Oct %d', $lastYear, $thisYear),
-];
-$chartJson = json_encode(
-    $chartPayload,
-    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-);
+require_once __DIR__ . '/stdhomepageBE.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -227,7 +79,7 @@ $chartJson = json_encode(
             color: var(--text-header-muted);
         }
 
-        /* Mobile-first (< 430px): stats stacked neatly */
+        /* Mobile (430px and below): stats stacked neatly */
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -274,7 +126,7 @@ $chartJson = json_encode(
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
 
-        /* Charts container — Mobile (< 430px): stacked vertically */
+        /* Charts container — Mobile (430px and below): stacked vertically */
         .charts-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -487,8 +339,8 @@ $chartJson = json_encode(
             border: 0;
         }
 
-        /* Desktop view: 430px and above */
-        @media (min-width: 430px) {
+        /* Desktop view: wider than 430px */
+        @media (min-width: 431px) {
             .page-shell {
                 padding: 24px 20px 44px;
             }
@@ -539,6 +391,8 @@ $chartJson = json_encode(
     </style>
 </head>
 <body>
+    <?php require_once __DIR__ . '/navRole.php'; ?>
+
     <main class="page-shell">
         <section class="hero-card" aria-label="Welcome and weekly savings summary">
             <h1 class="welcome-heading">
@@ -574,12 +428,12 @@ $chartJson = json_encode(
                 <header class="chart-header">
                     <div>
                         <h2 class="chart-title">CO2 Saved by Month</h2>
-                        <p class="chart-subtitle">Oct <?php echo $lastYear; ?> – Oct <?php echo $thisYear; ?> (kg)</p>
+                        <p class="chart-subtitle"><?php echo $rangeText; ?> (kg)</p>
                     </div>
                     <span class="chart-total">Total: <?php echo number_format($yearlyCo2Total, 2); ?> kg</span>
                 </header>
                 <div class="chart-scroll">
-                    <div id="co2Chart" class="bar-chart" role="img" aria-label="Bar chart showing monthly CO2 saved in kilograms from October <?php echo $lastYear; ?> to October <?php echo $thisYear; ?>"></div>
+                    <div id="co2Chart" class="bar-chart" role="img" aria-label="Bar chart showing monthly CO2 saved in kilograms for <?php echo $rangeText; ?>"></div>
                 </div>
                 <p id="co2EmptyNote" class="chart-empty-note" hidden>No verified CO2 savings recorded in this period yet.</p>
             </article>
@@ -588,12 +442,12 @@ $chartJson = json_encode(
                 <header class="chart-header">
                     <div>
                         <h2 class="chart-title">Congestion Saved by Month</h2>
-                        <p class="chart-subtitle">Oct <?php echo $lastYear; ?> – Oct <?php echo $thisYear; ?> (minutes)</p>
+                        <p class="chart-subtitle"><?php echo $rangeText; ?> (minutes)</p>
                     </div>
                     <span class="chart-total">Total: <?php echo number_format($yearlyCongTotal, 1); ?> min</span>
                 </header>
                 <div class="chart-scroll">
-                    <div id="congestionChart" class="bar-chart" role="img" aria-label="Bar chart showing monthly congestion saved in minutes from October <?php echo $lastYear; ?> to October <?php echo $thisYear; ?>"></div>
+                    <div id="congestionChart" class="bar-chart" role="img" aria-label="Bar chart showing monthly congestion saved in minutes for <?php echo $rangeText; ?>"></div>
                 </div>
                 <p id="congEmptyNote" class="chart-empty-note" hidden>No verified congestion savings recorded in this period yet.</p>
             </article>
