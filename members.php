@@ -42,7 +42,7 @@
                         echo "</tr>";
                         while($row = mysqli_fetch_assoc($results)){
                             echo "<tr>";
-                            echo "<td>" . $row['user_id'] . "</td>";
+                            echo "<td>" . $row['account_id'] . "</td>";
                             echo "<td>" . $row['first_name'] . "</td>";
                             echo "<td>" . $row['last_name']  . "</td>";
                             echo "<td>" . $row['email']     . "</td>";
