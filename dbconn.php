@@ -11,4 +11,4 @@
     }//else{
     //     echo "<script>alert('Database connected');</script>";
     // }
-// ?> 
+// 
