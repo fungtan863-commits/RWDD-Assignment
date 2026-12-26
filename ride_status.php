@@ -1,6 +1,8 @@
 <?php
 // One page for every stage of a ride. Add &check=1 to get the status as JSON for AJAX.
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (empty($_SESSION['account_id'])) {
     http_response_code(401);

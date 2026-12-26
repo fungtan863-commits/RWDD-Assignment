@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/navRole.php'; 
+// session_start();
 
 // Only a logged-in user can see this page, and only their own rides.
 if (empty($_SESSION['account_id'])) {
@@ -124,5 +125,6 @@ try {
             </article>
         <?php endforeach; ?>
     </main>
+    <?php include 'footer.php'?>
 </body>
 </html>

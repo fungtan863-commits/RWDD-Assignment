@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/navRole.php'; 
+// session_start();
 
 // Only a logged-in user can see this page.
 if (empty($_SESSION['account_id'])) {
@@ -121,5 +122,6 @@ if (!$ride) {
             <a href="tripHistory.php">Back to trip history</a>
         </div>
     </main>
+    <?php include 'footer.php'?>
 </body>
 </html>

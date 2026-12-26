@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/navRole.php'; 
+// session_start();
 
 // Only a logged-in user can see this page, and only their own data.
 if (empty($_SESSION['account_id'])) {
@@ -248,6 +249,6 @@ try {
             });
         });
     </script>
-    <?php 'footer.php';?>
+    <?php include 'footer.php'?>
 </body>
 </html>
