@@ -26,7 +26,7 @@ if (strtolower($_SESSION['role'] ?? '') !== 'admin') {
 <form action="members.php" method="get">
     Role:
     <input type="text" name="role" placeholder="Enter role">
-    <input type="submit" value="Send Data" name="submitBtn">
+    <input type="submit" value="Filter" name="submitBtn">
     <button type="button" onclick="window.location.href='members.php'">Clear</button>
 </form>
 
