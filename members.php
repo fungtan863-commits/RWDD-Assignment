@@ -1,75 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Members</title>
-</head>
-<body>
+    <title>Document</title>
+    <style>
+    </style>
+    </head>
+    <body>
+        <h2>Filter role</h2>
+        <form action="#" method="get">
+            Country : <input type="text" name="role" >
+            <input type="submit" value="Send Data" name="submitBtn">
+            <input type="reset" value="Clear">
+        </form>
+            <?php
+                include 'dbconn.php'; 
+                if(isset($_GET['submitBtn'])){ 
+                    $country = $_GET['role'];
+                    $query = "SELECT * FROM user WHERE role ='$role'";       
+                    $results = mysqli_query($conn, $query);
+                    if(mysqli_num_rows($results) > 0){
 
-<h2>Filter role</h2>
 
-<form action="#" method="get">
-    Role:
-    <input type="text" name="role" placeholder="Enter role">
-    <input type="submit" value="Send Data" name="submitBtn">
-    <input type="reset" value="Clear">
-</form>
+                        // checks role is driver
+                        if(mysqli_num_rows($role) == 'driver'){
+                        echo "<br>" .mysqli_num_rows($results) . " records found <br><br>";
+                        echo "<table border='1' cellpadding='5' cellspacing='3'>";
+                        echo "<tr>";
+                        echo "<th>User ID</th>";
+                        echo "<th>First Name</th>";
+                        echo "<th>Last Name</th>";
+                        echo "<th>Email</th>";
+                        echo "<th>Role</th>";
+                        echo "<th>TP Number</th>";
+                        echo "<th>Created at</th>";
+                        echo "<th>Car Model</th>";
+                        echo "<th>Plate Number</th>";
+                        echo "<th colspan=2>Action</th>";
+                        echo "</tr>";
+                        while($row = mysqli_fetch_assoc($results)){
+                            echo "<tr>";
+                            echo "<td>" . $row['account_id'] . "</td>";
+                            echo "<td>" . $row['first_name'] . "</td>";
+                            echo "<td>" . $row['last_name']  . "</td>";
+                            echo "<td>" . $row['email']     . "</td>";
+                            echo "<td>" . $row['password']    . "</td>";
+                            echo "<td>" . $row['role']   . "</td>";
+                            echo "<td>" . $row['tp_number']   . "</td>";
+                            echo "<td>" . $row['created_at']   . "</td>";
+                            echo "<td>" . $row['car_model']   . "</td>";
+                            echo "<td>" . $row['plate_number']   . "</td>";
+                        }else{ 
 
-<?php
-include 'dbconn.php';
 
-if (isset($_GET['submitBtn'])) {
-    $role = $_GET['role'];
-    $query = "SELECT 
-                a.account_id,
-                a.full_name,
-                a.email,
-                a.phone_number,
-                a.account_status,
-                ar.role_id,
-                r.role_name
-              FROM accounts a
-              JOIN account_roles ar
-                ON a.account_id = ar.account_id
-              JOIN roles r
-                ON ar.role_id = r.role_id
-              WHERE r.role_name = ?";
+                            // role is admin verifier or student
+                            echo "<br>" .mysqli_num_rows($results) . " records found <br><br>";
+                            echo "<table border='1' cellpadding='5' cellspacing='3'>";
+                            echo "<tr>";
+                            echo "<th>User ID</th>";
+                            echo "<th>First Name</th>";
+                            echo "<th>Last Name</th>";
+                            echo "<th>Email</th>";
+                            echo "<th>Role</th>";
+                            echo "<th>TP Number</th>";
+                            echo "<th>Green Points</th>"
+                            echo "<th>Created at</th>";
+                            echo "<th colspan=2>Action</th>";
+                            echo "</tr>";
+                            while($row = mysqli_fetch_assoc($results)){
+                                echo "<tr>";
+                                echo "<td>" . $row['user_id'] . "</td>";
+                                echo "<td>" . $row['first_name'] . "</td>";
+                                echo "<td>" . $row['last_name']  . "</td>";
+                                echo "<td>" . $row['email']     . "</td>";
+                                echo "<td>" . $row['password']    . "</td>";
+                                echo "<td>" . $row['role']   . "</td>";
+                                echo "<td>" . $row['tp_number']   . "</td>";
+                                echo "<td>" . $row['green_points']   . "</td>";
+                                echo "<td>" . $row['created_at']   . "</td>";
+                            }
+                        }
+                        ?>
+                            <td>
+                                <form action="delete.php" method="post">
+                                    <input type="hidden" name="txtID" 
+                                            value="<?php echo $row['user_id'];  ?>">
+                                    <input type="submit" value="Delete" name="deleteBtn">
+                                </form>
+                            </td>
 
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("s", $role);
-    $stmt->execute();
-    $results = $stmt->get_result();
-
-    if ($results->num_rows > 0) {
-        echo "<br>" . $results->num_rows . " records found<br><br>";
-        echo "<table border='1' cellpadding='5' cellspacing='3'>";
-        echo "<tr>";
-        echo "<th>Account ID</th>";
-        echo "<th>Full Name</th>";
-        echo "<th>Email</th>";
-        echo "<th>Phone Number</th>";
-        echo "<th>Role</th>";
-        echo "<th>Account Status</th>";
-        echo "</tr>";
-
-        while ($row = mysqli_fetch_assoc($results)) {
-            echo "<tr>";
-            echo "<td>" . htmlspecialchars($row['account_id']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['full_name']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['email']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['phone_number']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['role_name']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['account_status']) . "</td>";
-            echo "</tr>";
-        }
-        echo "</table>";
-    } else {
-        echo "<br>No records found";
-    }
-    $stmt->close();
-}
-mysqli_close($conn);
-?>
-</body>
-</html>
+                        <?php
+                            echo "</tr>";
+                        }
+                        echo "</table>";
+                    } else {
+                        echo "<br>No records found";
+                    }
+                    mysqli_close($conn);
+                }
+            ?>
+    
+    </body>
+    </html>
