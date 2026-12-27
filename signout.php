@@ -10,7 +10,7 @@ if (isset($_GET['confirm']) && $_GET['confirm'] === 'true') {
     session_destroy();
 
     // Redirect to Guestdashboard.php
-    header("Location: Guestdashboard.php");
+    header("Location: guest.php");
     exit();
 }
 ?>
