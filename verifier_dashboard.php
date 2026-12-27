@@ -114,7 +114,8 @@ $archive_res = mysqli_query($conn, $archive_sql);
     </style>
 </head>
 <body>
-    <?php include 'header.php'; ?>
+   
+    <?php require_once __DIR__ . '/verifierHeader.php'; ?>
 
     <h2>Transport Verifier Control Panel</h2>
     <p>Verifier: <strong><?php echo htmlspecialchars($verifier_name); ?></strong> (ID #<?php echo $verifier_id; ?>)</p>
