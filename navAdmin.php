@@ -2,7 +2,6 @@
  <?php
 // Label => file. Change the filenames to match yours.
 $links = [
-    'Home'         => 'navAdmin.php',
     'Members'      => 'members.php',
     'Achievements' => 'viewAchievements.php',
     'About'        => 'aboutus.php',
