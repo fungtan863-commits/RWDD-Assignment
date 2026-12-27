@@ -105,18 +105,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         body {
             margin: 0;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             padding: 24px 16px;
             background-color: #0F172A;
             color: #FAF7F2;
             font-family: "Segoe UI", Arial, sans-serif;
         }
 
+        .guest-navigation {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .guest-navigation a {
+            color: #B7E4C7;
+        }
+
         .register-card {
             width: 100%;
             max-width: 440px;
+            margin: 24px auto;
             padding: 32px 26px 28px;
             border: 1px solid rgba(250, 247, 242, 0.1);
             border-radius: 16px;
@@ -246,6 +255,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </style>
 </head>
 <body>
+    <div class="guest-navigation">
+        <?php include __DIR__ . '/navGuest.php'; ?>
+    </div>
+
     <main class="register-card">
         <img src="images/logo.png" alt="APU GreenCommute Logo" class="logo">
 
