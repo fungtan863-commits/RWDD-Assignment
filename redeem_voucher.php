@@ -383,6 +383,10 @@ $mv_stmt->close();
             background: #e5e7eb;
             color: #374151;
         }
+        .status-expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
     </style>
 </head>
 <body>
@@ -472,9 +476,15 @@ if ($role === 'TRANSPORT_VERIFIER') {
                             </td>
                             <td><?php echo htmlspecialchars(date('d M Y', strtotime($mv['expiry_date'])), ENT_QUOTES, 'UTF-8'); ?></td>
                             <td>
-                                <span class="status <?php echo $is_available ? 'status-available' : 'status-redeemed'; ?>">
-                                    <?php echo htmlspecialchars($mv['voucher_status'], ENT_QUOTES, 'UTF-8'); ?>
-                                </span>
+                                <?php if ($is_available && $is_expired): ?>
+                                    <span class="status status-expired">EXPIRED</span>
+                                <?php elseif ($is_available): ?>
+                                    <span class="status status-available">AVAILABLE</span>
+                                <?php else: ?>
+                                    <span class="status status-redeemed">
+                                        <?php echo htmlspecialchars($mv['voucher_status'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </span>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <?php if ($is_available && !$is_expired): ?>
