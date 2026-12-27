@@ -18,7 +18,7 @@
     <h2>2. Educational Background</h2>
     <ul>
         <li>
-            <strong>Computing and Information Technology</strong><br>
+            <strong>Bachelor of Science (Honours) in Software Engineering</strong><br>
             Asia Pacific University of Technology &amp; Innovation (APU)<br>
             Years Attended: July 2025 - Present
         </li>
