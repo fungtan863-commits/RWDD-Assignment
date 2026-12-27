@@ -10,7 +10,7 @@ $logoutHref  = is_file(__DIR__ . '/logout.php') ? 'logout.php' : 'login.php';
 <header class="verifier-header" role="banner">
     <div class="verifier-header-inner">
         <a href="verifier_dashboard.php" class="verifier-brand" aria-label="GreenCommute APU Verifier Home">
-            <img src="logo.png" alt="APU APIIT GreenCommute" class="verifier-logo">
+            <img src="images/logo.png" alt="APU APIIT GreenCommute" class="verifier-logo">
         </a>
 
         <nav class="verifier-nav" aria-label="Verifier Navigation">
