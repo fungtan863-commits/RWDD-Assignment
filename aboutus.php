@@ -122,7 +122,7 @@
     <main class="container">
         <h1>About Us</h1>
         <section class="team-grid" aria-label="Team Members">
-            <a class="member-card" href="name1personal.html">
+            <a class="member-card" href="TXFpersonalpage.php">
                 <img class="member-photo" src="images/TXF.png" alt="name1">
                 <span class="member-name">Tan Xuan Fung</span>
                 <span class="member-id">TP103111</span>
