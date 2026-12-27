@@ -1,5 +1,6 @@
 <?php
 session_start();
+
 // Check whether the user is an admin
 if (!isset($_SESSION['role']) ||
     strtolower($_SESSION['role']) != 'admin') {
@@ -8,6 +9,7 @@ if (!isset($_SESSION['role']) ||
 }
 $adminName = $_SESSION['name'] ?? 'Administrator';
 ?>
+<?php include 'header.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
