@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errorMessage = 'Please enter a valid email address.';
     } elseif (!preg_match('/^01[0-9]-[0-9]{8}$/', $phoneNumber)) {
-        $errorMessage = 'Enter your phone number in this format: 011-33268380.';
+        $errorMessage = 'Enter your phone number in this format: 011-XXXXXXXX.';
     } else {
         ob_start();
         require_once __DIR__ . '/dbconn.php';
@@ -342,8 +342,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group">
                 <label for="phone_number">Phone Number</label>
                 <input type="tel" id="phone_number" name="phone_number" autocomplete="tel"
-                    placeholder="011-33268380" pattern="01[0-9]-[0-9]{8}"
-                    title="Use the format 011-33268380"
+                    placeholder="011-XXXXXXXX" pattern="01[0-9]-[0-9]{8}"
+                    title="Use the format 011-XXXXXXXX"
                     value="<?php echo htmlspecialchars($phoneNumber, ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
 
