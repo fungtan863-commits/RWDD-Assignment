@@ -19,6 +19,10 @@
 <?php
 include 'dbconn.php';
 
+if (isset($_GET['deleted'])) {
+    echo "<p style='color:green;'>Member deleted successfully!</p>";
+}
+
 if (isset($_GET['submitBtn'])) {
     $role = $_GET['role'];
     $query = "SELECT 
