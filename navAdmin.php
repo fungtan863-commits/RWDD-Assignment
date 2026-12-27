@@ -2,11 +2,11 @@
  <?php
 // Label => file. Change the filenames to match yours.
 $links = [
-    'Home'         => 'index.php',
+    'Home'         => 'adminhomepage.php'
     'Members'      => 'members.php',
-    'Achievements' => 'achievements.php',
-    'About'        => 'about.php',
-    'Logout'       => 'logout.php',
+    'Achievements' => 'viewAchievements.php',
+    'About'        => 'aboutus.php',
+    'Logout'       => 'signout.php',
 ];
 $current = basename($_SERVER['PHP_SELF']);
 ?>
@@ -29,11 +29,3 @@ $current = basename($_SERVER['PHP_SELF']);
     <a href="<?= $file ?>" class="<?= $class ?>"><?= $label ?></a>
 <?php endforeach; ?>
 </nav>
-<hr>
-    <a href="adminhomepage.php">Home</a> |
-    <a href="members.php">Members</a> |
-    <a href="viewAchievements.php">Achievements</a> |
-    <a href="aboutus.php">About</a> |
-    <a href="signout.php">Logout</a> |
-
-<hr>
