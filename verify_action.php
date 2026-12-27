@@ -84,10 +84,11 @@ try {
         throw new RuntimeException('Failed to update verification status.');
     }
 
+    $commuter_id = (int) $record['commuter_account_id'];
+    $driver_id = !empty($record['driver_account_id']) ? (int) $record['driver_account_id'] : null;
+
     if ($action === 'approve') {
         $total_points = max(10, (int) round($co2_kg * 10));
-        $driver_id = !empty($record['driver_account_id']) ? (int) $record['driver_account_id'] : null;
-        $commuter_id = (int) $record['commuter_account_id'];
 
         if ($driver_id !== null) {
             $driver_pts = (int) round($total_points * 0.6);
@@ -120,6 +121,38 @@ try {
     mysqli_commit($conn);
     $_SESSION['flash_message'] = "Ride #{$ride_id} marked as {$new_status}.";
     $_SESSION['flash_type'] = 'success';
+
+    // <--- PUT IT RIGHT HERE (only on approve, after commit) --->
+    if ($action === 'approve') {
+        $achievementFnFile = __DIR__ . '/achievementFunctions.php';
+        if (is_file($achievementFnFile)) {
+            require_once $achievementFnFile;
+
+            if (function_exists('awardAchievements')) {
+                $awardedNames = [];
+
+                try {
+                    $awardedNames = array_merge(
+                        $awardedNames,
+                        awardAchievements($conn, $commuter_id)
+                    );
+
+                    if ($driver_id !== null && $driver_id !== $commuter_id) {
+                        $awardedNames = array_merge(
+                            $awardedNames,
+                            awardAchievements($conn, $driver_id)
+                        );
+                    }
+
+                    if (!empty($awardedNames)) {
+                        $_SESSION['flash_message'] .= ' Achievements awarded: ' . implode(', ', array_unique($awardedNames)) . '.';
+                    }
+                } catch (Throwable $achErr) {
+                    $_SESSION['flash_message'] .= ' (Achievement check skipped: ' . $achErr->getMessage() . ')';
+                }
+            }
+        }
+    }
 } catch (Throwable $e) {
     mysqli_rollback($conn);
     $_SESSION['flash_message'] = $e->getMessage();
