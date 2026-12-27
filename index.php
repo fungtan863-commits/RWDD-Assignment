@@ -16,7 +16,9 @@ session_start();
         $role = strtolower($_SESSION['role']);
         if ($role == 'admin') {
             include 'navAdmin.php';
-            echo "<h2>Welcome Admin, " . $_SESSION['name'] . "</h2>";
+        echo "<h2>Welcome Admin, " .
+        htmlspecialchars($_SESSION['name'] ?? 'Administrator') .
+        "</h2>";      
         } elseif ($role == 'driver') {
             include 'navDriver.php';
             echo "<h2>Welcome Driver, " . $_SESSION['name'] . "</h2>";
