@@ -1,6 +1,6 @@
 <!-- Admin Navigation Bar -->
  <?php
-// Label file. Change the filenames to match
+// Label file. Change the filenames to match 
 $links = [
     'Home'         => 'adminhomepage.php',
     'Members'      => 'members.php',

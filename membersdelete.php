@@ -12,7 +12,7 @@ if ($role != 'ADMIN') {
 if (isset($_POST['deleteBtn'])) {
     $account_id = $_POST['account_id'];
     // Delete account
-    $query = "DELETE FROM accounts WHERE account_id = ?";
+    $query = "UPDATE accounts SET account_status = 'DEACTIVATED' WHERE account_id = ?";
     $stmt = $conn->prepare($query);
     $stmt->bind_param("i", $account_id);
     if ($stmt->execute()) {

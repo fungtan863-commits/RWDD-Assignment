@@ -179,7 +179,7 @@ if (isset($_GET['submitBtn'])) {
                 ON a.account_id = ar.account_id
               JOIN roles r
                 ON ar.role_id = r.role_id
-              WHERE r.role_name = ?";
+              WHERE r.role_name = ? AND a.account_status <> 'DEACTIVATED'";
 
     $stmt = $conn->prepare($query);
     $stmt->bind_param("s", $role);
