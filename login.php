@@ -43,10 +43,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Look up account and role using login_id from account_roles
         $stmt = $conn->prepare(
-            'SELECT a.account_id, a.full_name, a.password, a.account_status, ar.login_id, r.role_name
+            'SELECT a.account_id, a.full_name, a.password, a.account_status, ar.login_id, r.role_name,
+                    dp.verification_status
              FROM account_roles ar
              INNER JOIN accounts a ON ar.account_id = a.account_id
              INNER JOIN roles r ON ar.role_id = r.role_id
+             LEFT JOIN driver_profiles dp ON a.account_id = dp.account_id
              WHERE ar.login_id = ?
              LIMIT 1'
         );
@@ -62,6 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errorMessage = $status === 'SUSPENDED'
                 ? 'Your account is currently suspended. Please contact the administrator.'
                 : 'Your account is deactivated. Please contact the administrator.';
+        } elseif (
+            strtoupper(trim($account['role_name'])) === 'DRIVER'
+            && strtoupper(trim($account['verification_status'] ?? '')) !== 'APPROVED'
+        ) {
+            $errorMessage = 'Your driver account has not been approved yet. Please check back later.';
         } else {
             $activeRole = strtoupper(trim($account['role_name']));
 

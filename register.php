@@ -2,7 +2,6 @@
 $fullName = '';
 $email = '';
 $phoneNumber = '';
-$selectedRole = 'STUDENT';
 $errorMessage = '';
 $loginId = '';
 
@@ -11,7 +10,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fullName = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phoneNumber = trim($_POST['phone_number'] ?? '');
-    $selectedRole = $_POST['role'] ?? '';
     $password = $_POST['password'] ?? '';
 
     // Check the details before saving them
@@ -21,16 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errorMessage = 'Please enter a valid email address.';
     } elseif (!preg_match('/^01[0-9]-[0-9]{8}$/', $phoneNumber)) {
         $errorMessage = 'Enter your phone number in this format: 011-33268380.';
-    } elseif (!in_array($selectedRole, ['STUDENT', 'DRIVER'], true)) {
-        $errorMessage = 'Please choose User or Driver.';
     } else {
         ob_start();
         require_once __DIR__ . '/dbconn.php';
         ob_end_clean();
 
-        // Get the role ID for User or Driver
+        // Get the role ID for a user
+        $roleName = 'STUDENT';
         $roleStmt = $conn->prepare('SELECT role_id FROM roles WHERE role_name = ? LIMIT 1');
-        $roleStmt->bind_param('s', $selectedRole);
+        $roleStmt->bind_param('s', $roleName);
         $roleStmt->execute();
         $role = $roleStmt->get_result()->fetch_assoc();
 
@@ -46,8 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($emailExists) {
                 $errorMessage = 'An account with that email already exists.';
             } else {
-                // Make the next Login ID using the role prefix
-                $prefix = $selectedRole === 'DRIVER' ? 'DR' : 'ST';
+                // Make the next Login ID for a user
+                $prefix = 'ST';
                 $loginPattern = $prefix . '%';
                 $loginStmt = $conn->prepare(
                     'SELECT MAX(CAST(SUBSTRING(login_id, 3) AS UNSIGNED)) AS last_number
@@ -82,7 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $fullName = '';
                     $email = '';
                     $phoneNumber = '';
-                    $selectedRole = 'STUDENT';
                 } catch (mysqli_sql_exception $exception) {
                     // Undo the inserts if something goes wrong
                     $conn->rollback();
@@ -201,10 +197,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.22);
         }
 
-        select option {
-            background-color: #264653;
-        }
-
         .btn-submit {
             width: 100%;
             margin-top: 6px;
@@ -220,6 +212,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .btn-submit:hover {
             background-color: #40916C;
+        }
+
+        .btn-driver {
+            display: block;
+            margin-top: 12px;
+            padding: 12px 16px;
+            border: 1px solid #52B788;
+            border-radius: 10px;
+            color: #FAF7F2;
+            text-align: center;
+            text-decoration: none;
         }
 
         .login-footer {
@@ -282,20 +285,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <div class="form-group">
-                <label for="role">Register As</label>
-                <select id="role" name="role" required>
-                    <option value="STUDENT" <?php echo $selectedRole === 'STUDENT' ? 'selected' : ''; ?>>User</option>
-                    <option value="DRIVER" <?php echo $selectedRole === 'DRIVER' ? 'selected' : ''; ?>>Driver</option>
-                </select>
-            </div>
-
-            <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" autocomplete="new-password" required>
             </div>
 
-            <button type="submit" class="btn-submit">Register</button>
+            <button type="submit" class="btn-submit">Register as User</button>
         </form>
+
+        <a class="btn-driver" href="RegisterDR.php">Register as Driver</a>
 
         <footer class="login-footer">
             Already have an account? <a href="login.php">Sign In</a>
