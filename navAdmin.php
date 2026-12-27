@@ -2,11 +2,11 @@
  <?php
 // Label => file. Change the filenames to match yours.
 $links = [
-    'Home'         => 'index.php',
+    'Home'         => 'navAdmin.php',
     'Members'      => 'members.php',
-    'Achievements' => 'achievements.php',
-    'About'        => 'about.php',
-    'Logout'       => 'logout.php',
+    'Achievements' => 'viewAchievements.php',
+    'About'        => 'aboutus.php',
+    'Logout'       => 'signout.php',
 ];
 $current = basename($_SERVER['PHP_SELF']);
 ?>
