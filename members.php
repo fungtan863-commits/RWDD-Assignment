@@ -155,6 +155,15 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
     <input type="text" name="role" placeholder="Enter role">
     <input type="submit" value="Send Data" name="submitBtn">
     <button type="button" onclick="document.querySelector('.members table').style.display='none'">Clear</button>
+    <?php if (isset($_SESSION['last_deleted'])): ?>
+    <form action="membersdelete.php" method="post" style="margin-top:12px">
+        <input type="submit" name="undoBtn" value="Undo last delete">
+    </form>
+    <?php endif; ?>
+
+<?php if (isset($_GET['restored'])): ?>
+    <p style="color:green;">Member restored.</p>
+<?php endif; ?>
 </form>
 
 <?php
