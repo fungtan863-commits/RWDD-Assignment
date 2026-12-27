@@ -1,6 +1,5 @@
 <?php
-include 'dbconn.php';
-// session_start();
+require_once __DIR__ . '/dbconn.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -52,7 +51,7 @@ $loadPartial = static function (?string $filePath, string $label): void {
 };
 ?>
 
-<div class="role-shell" data-active-role="<?php echo htmlspecialchars($activeRole ?: 'GUEST', ENT_QUOTES, 'UTF-8'); ?>">
+<div class="role-shell" style="display: contents;" data-active-role="<?php echo htmlspecialchars($activeRole ?: 'GUEST', ENT_QUOTES, 'UTF-8'); ?>">
     <?php
         $loadPartial($layout['header'] ?? null, 'header');
         $loadPartial($layout['nav'] ?? null, 'navigation');

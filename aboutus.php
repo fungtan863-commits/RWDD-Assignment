@@ -128,7 +128,7 @@
                 <span class="member-id">TP103111</span>
             </a>
 
-            <a class="member-card" href="name2personal.html">
+            <a class="member-card" href="NBJXpersonalpage.php">
                 <img class="member-photo" src="images/NBJX.jpg" alt="name2">
                 <span class="member-name">Nicholas Beh Jit Xiang</span>
                 <span class="member-id">TP091506</span>

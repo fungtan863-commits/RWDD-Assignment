@@ -2,12 +2,10 @@
 <hr>
     <a href="dashboard.php">Home</a> |
     <a href="members.php">Members</a> |
-    <a href="achievements.php">Members</a> |
+    <a href="achievements.php">Achievements</a> |
     <a href="about.php">About</a> |
     <a href="contactus.php">Contact Us</a> |
     <a href="">Login</a> |
     <a href="">Register</a> |
-
-
 
 <hr>
