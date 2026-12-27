@@ -51,6 +51,7 @@ if (isset($_GET['submitBtn'])) {
         echo "<th>Phone Number</th>";
         echo "<th>Role</th>";
         echo "<th>Account Status</th>";
+        echo "<th>Action</th>";
         echo "</tr>";
 
         while ($row = mysqli_fetch_assoc($results)) {
@@ -61,6 +62,12 @@ if (isset($_GET['submitBtn'])) {
             echo "<td>" . htmlspecialchars($row['phone_number']) . "</td>";
             echo "<td>" . htmlspecialchars($row['role_name']) . "</td>";
             echo "<td>" . htmlspecialchars($row['account_status']) . "</td>";
+            echo "<td>";
+            echo "<form action='deleteMember.php' method='post' onsubmit=\"return confirm('Are you sure you want to delete this member?');\">";
+            echo "<input type='hidden' name='account_id' value='" . htmlspecialchars($row['account_id'], ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='submit' name='deleteBtn' value='Delete'>";
+            echo "</form>";
+            echo "</td>";
             echo "</tr>";
         }
         echo "</table>";
