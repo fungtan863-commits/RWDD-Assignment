@@ -147,7 +147,8 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
 </head>
 <body>
 <?php require_once __DIR__ . '/navRole.php'; ?>
-
+<?php include 'memberStyle.php'; ?>
+<div class="members">                 
 <h2>Filter role</h2>
 <form action="#" method="get">
     Role:
