@@ -222,5 +222,6 @@ if (isset($_GET['submitBtn'])) {
 }
 mysqli_close($conn);
 ?>
+<?php include 'footer.php'?>
 </body>
 </html>
