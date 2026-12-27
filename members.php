@@ -157,8 +157,9 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
     <button type="button" onclick="document.querySelector('.members table').style.display='none'">Clear</button>
     <?php if (isset($_SESSION['last_deleted'])): ?>
     <form action="membersdelete.php" method="post" style="margin-top:12px">
-        <input type="submit" name="undoBtn" value="Undo last delete">
-    </form>
+    <input type="submit" name="undoBtn" value="Undo last delete"
+        <?= isset($_SESSION['last_deleted']) ? '' : 'disabled' ?>>
+</form>
     <?php endif; ?>
 
 <?php if (isset($_GET['restored'])): ?>
