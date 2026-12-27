@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/navRole.php'; 
 require __DIR__ . '/ride_status.php';
 require_once __DIR__ . '/dbconn.php'; // Already loaded by ride_status.php, so it runs only once.
 /** @var mysqli $conn  Created in dbconn.php */
@@ -55,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+require_once __DIR__ . '/navRole.php';
 pageTop('Book a ride');
 ?>
 <iframe id="map" title="Map" src="<?= e('https://maps.google.com/maps?q=Kuala+Lumpur&output=embed') ?>"></iframe>
