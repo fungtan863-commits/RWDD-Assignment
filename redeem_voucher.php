@@ -386,7 +386,14 @@ $mv_stmt->close();
     </style>
 </head>
 <body>
-    <?php require_once __DIR__ . '/navRole.php'; ?>
+    <?php
+$role = strtoupper(trim($_SESSION['active_role'] ?? $_SESSION['role'] ?? ''));
+if ($role === 'TRANSPORT_VERIFIER') {
+    require_once __DIR__ . '/verifierHeader.php';
+} else {
+    require_once __DIR__ . '/commuterHeader.php';
+}
+?>
 
     <main class="container">
         <section class="balance-card">
@@ -477,7 +484,7 @@ $mv_stmt->close();
                                         <button type="submit" class="btn btn-primary" style="width:auto; padding:6px 12px;">Use Now</button>
                                     </form>
                                 <?php elseif ($is_available && $is_expired): ?>
-                                    <small>Expired</small>
+                                    <small>Expired <?php echo htmlspecialchars(date('d M Y', strtotime($mv['expiry_date'])), ENT_QUOTES, 'UTF-8'); ?></small>
                                 <?php else: ?>
                                     <small>Used <?php echo $mv['redeemed_at'] ? htmlspecialchars(date('d M Y', strtotime($mv['redeemed_at'])), ENT_QUOTES, 'UTF-8') : ''; ?></small>
                                 <?php endif; ?>
