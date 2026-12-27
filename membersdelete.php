@@ -1,27 +1,23 @@
 <?php
 session_start();
-include 'dbconn.php';
-
-// Check admin access
-$role = strtoupper($_SESSION['active_role'] ?? $_SESSION['role'] ?? '');
-if ($role != 'ADMIN') {
-    exit("Access denied.");
+// Check if is admin
+if (strtolower($_SESSION['role'] ?? '') !== 'admin') {
+    http_response_code(403);
+    exit("Access denied. Admin only.");
 }
 
-// Check whether delete button was submitted
-if (isset($_POST['deleteBtn'])) {
-    $account_id = $_POST['account_id'];
-    // Delete account
-    $query = "UPDATE accounts SET account_status = 'DEACTIVATED' WHERE account_id = ?";
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("i", $account_id);
-    if ($stmt->execute()) {
-        header("Location: members.php?deleted=success");
-        exit();
-    } else {
-        echo "Error deleting member: " . $stmt->error;
-    }
-    $stmt->close();
+require_once __DIR__ . '/dbconn.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['account_id'])) {
+    $id = (int) $_POST['account_id'];
+    // Deactivate instead of deleting, so linked records stay intact
+    $stmt = $conn->prepare(
+        "UPDATE accounts SET account_status = 'DEACTIVATED' WHERE account_id = ?"
+    );
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    header("Location: members.php?deleted=1");
+    exit;
 }
-$conn->close();
-?>
+header("Location: members.php");
+exit;
