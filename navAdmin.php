@@ -5,7 +5,7 @@
     <a href="achievements.php">Achievements</a> |
     <a href="about.php">About</a> |
     <a href="contactus.php">Contact Us</a> |
-    <a href="signout">Logout</a> |
+    <a href="signout.php">Logout</a> |
     <a href="">Register</a> |
 
 <hr>
