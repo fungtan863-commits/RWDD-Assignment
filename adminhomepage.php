@@ -141,7 +141,6 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
 
 <body>
     <?php require_once __DIR__ . '/navRole.php'; ?>
-    <?php include 'header.php'; ?>
     <main class="page-shell">
         <!-- Welcome section -->
         <section class="hero-card">

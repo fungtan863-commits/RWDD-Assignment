@@ -146,9 +146,9 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
     <title>Members</title>
 </head>
 <body>
+<?php require_once __DIR__ . '/navRole.php'; ?>
 
 <h2>Filter role</h2>
-
 <form action="#" method="get">
     Role:
     <input type="text" name="role" placeholder="Enter role">
@@ -222,6 +222,5 @@ if (isset($_GET['submitBtn'])) {
 }
 mysqli_close($conn);
 ?>
-<?php include 'footer.php'; ?>
 </body>
 </html>
