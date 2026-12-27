@@ -9,7 +9,7 @@
     <h1>Tan Xuan Fung</h1>
 
     <h2>1. Personal Information</h2>
-    <img src="images/TXF.jpg" alt="Profile photo of Tan Xuan Fung" width="200">
+    <img src="images/TXF.png" alt="Profile photo of Tan Xuan Fung" width="200">
     <p><strong>Name:</strong> Tan Xuan Fung</p>
     <p><strong>Bio:</strong> Hello! I am Tan Xuan Fung, a computing and IT student at Asia Pacific University (APU) who serves as the Transport Verifier for the GreenCommute APU project.</p>
 
