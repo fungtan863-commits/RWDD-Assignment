@@ -22,20 +22,20 @@ session_start();
 
     if (isset($_SESSION['role'])) {
 
-        echo "Your role is: " . $_SESSION['role'];
+        $role = strtolower($_SESSION['role']);
 
-        if ($_SESSION['role'] == 'admin') {
+        if ($role == 'admin') {
             include 'navAdmin.php';
             echo "<h2>Welcome Admin, " . $_SESSION['name'] . "</h2>";
 
-        } elseif ($_SESSION['role'] == 'driver') {
+        } elseif ($role == 'driver') {
             include 'navDriver.php';
             echo "<h2>Welcome Driver, " . $_SESSION['name'] . "</h2>";
 
-        } elseif ($_SESSION['role'] == 'verifier') {
+        } elseif ($role == 'verifier') {
             echo "<h2>Welcome Verifier, " . $_SESSION['name'] . "</h2>";
 
-        } elseif ($_SESSION['role'] == 'commuter') {
+        } elseif ($role == 'commuter') {
             echo "<h2>Welcome Commuter, " . $_SESSION['name'] . "</h2>";
 
         } else {
@@ -43,10 +43,7 @@ session_start();
         }
 
     } else {
-        echo "<h2>No session detected</h2>";
-
         include 'navGuest.php';
-
         echo "<h2>Welcome Guest</h2>";
     }
     ?>
