@@ -20,10 +20,10 @@ session_start();
             include 'navDriver.php';
             echo "<h2>Welcome Driver, " . $_SESSION['name'] . "</h2>";
         } elseif ($_SESSION['role'] == 'verifier') {
-            include 'navVerifier.php';
+            include '';
             echo "<h2>Welcome Verifier, " . $_SESSION['name'] . "</h2>";
         } elseif ($_SESSION['role'] == 'commuter') {
-            include 'navCommuter.php';
+            include '';
             echo "<h2>Welcome Commuter, " . $_SESSION['name'] . "</h2>";
         }
     } else {
