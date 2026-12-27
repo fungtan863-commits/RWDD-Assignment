@@ -1,5 +1,6 @@
 <?php
 session_start();
+
 // Check whether the user is an admin
 if (!isset($_SESSION['role']) ||
     strtolower($_SESSION['role']) != 'admin') {
@@ -140,6 +141,7 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
 
 <body>
     <?php require_once __DIR__ . '/navRole.php'; ?>
+    <?php require_once __DIR__ . '/stats.php'; ?>
     <main class="page-shell">
         <!-- Welcome section -->
         <section class="hero-card">
@@ -158,7 +160,7 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
                         Total Members
                     </div>
                     <div class="stat-value">
-                        --
+                        <?= (int) $stats['members'] ?>
                     </div>
                 </div>
                 <div class="stat-box">
@@ -166,7 +168,7 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
                         Total Achievements
                     </div>
                     <div class="stat-value">
-                        --
+                        <?= (int) $stats['achievements'] ?>
                     </div>
                 </div>
             </div>
@@ -211,12 +213,11 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
             </p>
 
             <p>
-                Total CO2 Saved: To be connected to database
+                Total CO2 Saved: <?= number_format((float) $stats['co2'], 2) ?> kg
             </p>
 
             <p>
-                Total Congestion Time Saved: To be connected
-                to database
+                Total Congestion Time Saved: <?= number_format((float) $stats['minutes'], 1) ?> minutes
             </p>
         </section>
     </main>

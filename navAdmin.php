@@ -1,7 +1,8 @@
 <!-- Admin Navigation Bar -->
  <?php
-// Label => file. Change the filenames to match yours.
+// Label file. Change the filenames to match 
 $links = [
+    'Home'         => 'adminhomepage.php',
     'Members'      => 'members.php',
     'Achievements' => 'viewAchievements.php',
     'About'        => 'aboutus.php',
@@ -23,16 +24,8 @@ $current = basename($_SERVER['PHP_SELF']);
     <?php
     $class = '';
     if ($file === $current)     $class = 'active';
-    if ($file === 'logout.php') $class = 'logout';
+    if ($file === 'signout.php') $class = 'signout';
     ?>
     <a href="<?= $file ?>" class="<?= $class ?>"><?= $label ?></a>
 <?php endforeach; ?>
 </nav>
-<hr>
-    <a href="adminhomepage.php">Home</a> |
-    <a href="members.php">Members</a> |
-    <a href="viewAchievements.php">Achievements</a> |
-    <a href="aboutus.php">About</a> |
-    <a href="signout.php">Logout</a> |
-
-<hr>

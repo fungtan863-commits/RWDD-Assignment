@@ -1,3 +1,9 @@
+<?php
+session_start();
+if (strtolower($_SESSION['role'] ?? '') !== 'admin') {
+    exit("Access denied. Admin only.");
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,15 +11,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Members</title>
 </head>
-<body>
+<body style="margin:0; background:#1B4332;">
+<?php require_once __DIR__ . '/navRole.php'; ?>
+<?php include 'memberStyle.php'; ?>
+<div class="members">
+
+<!-- Undo button -->
+<form action="membersdelete.php" method="post">
+    <input type="submit" name="undoBtn" value="Undo last delete"
+        <?= isset($_SESSION['last_deleted']) ? '' : 'disabled style="opacity:0.5"' ?>>
+</form>
 
 <h2>Filter role</h2>
-
-<form action="#" method="get">
+<form action="members.php" method="get">
     Role:
     <input type="text" name="role" placeholder="Enter role">
-    <input type="submit" value="Send Data" name="submitBtn">
-    <input type="reset" value="Clear">
+    <input type="submit" value="Filter" name="submitBtn">
+    <button type="button" onclick="window.location.href='members.php'">Clear</button>
 </form>
 
 <?php
@@ -22,65 +36,54 @@ include 'dbconn.php';
 if (isset($_GET['deleted'])) {
     echo "<p style='color:green;'>Member deleted successfully!</p>";
 }
-
-if (isset($_GET['submitBtn'])) {
-    $role = $_GET['role'];
-    $query = "SELECT 
-                a.account_id,
-                a.full_name,
-                a.email,
-                a.phone_number,
-                a.account_status,
-                ar.role_id,
-                r.role_name
-              FROM accounts a
-              JOIN account_roles ar
-                ON a.account_id = ar.account_id
-              JOIN roles r
-                ON ar.role_id = r.role_id
-              WHERE r.role_name = ?";
-
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("s", $role);
-    $stmt->execute();
-    $results = $stmt->get_result();
-
-    if ($results->num_rows > 0) {
-        echo "<br>" . $results->num_rows . " records found<br><br>";
-        echo "<table border='1' cellpadding='5' cellspacing='3'>";
-        echo "<tr>";
-        echo "<th>Account ID</th>";
-        echo "<th>Full Name</th>";
-        echo "<th>Email</th>";
-        echo "<th>Phone Number</th>";
-        echo "<th>Role</th>";
-        echo "<th>Account Status</th>";
-        echo "<th>Action</th>";
-        echo "</tr>";
-
-        while ($row = mysqli_fetch_assoc($results)) {
-            echo "<tr>";
-            echo "<td>" . htmlspecialchars($row['account_id']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['full_name']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['email']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['phone_number']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['role_name']) . "</td>";
-            echo "<td>" . htmlspecialchars($row['account_status']) . "</td>";
-            echo "<td>";
-            echo "<form action='deleteMember.php' method='post' onsubmit=\"return confirm('Are you sure you want to delete this member?');\">";
-            echo "<input type='hidden' name='account_id' value='" . htmlspecialchars($row['account_id'], ENT_QUOTES, 'UTF-8') . "'>";
-            echo "<input type='submit' name='deleteBtn' value='Delete'>";
-            echo "</form>";
-            echo "</td>";
-            echo "</tr>";
-        }
-        echo "</table>";
-    } else {
-        echo "<br>No records found";
-    }
-    $stmt->close();
+if (isset($_GET['restored'])) {
+    echo "<p style='color:green;'>Member restored.</p>";
 }
+
+// Show everyone, or only the role that was searched
+$role = trim($_GET['role'] ?? '');
+
+$query = "SELECT a.account_id, a.full_name, a.email, a.phone_number,
+                 a.account_status, r.role_name
+          FROM accounts a
+          JOIN account_roles ar ON a.account_id = ar.account_id
+          JOIN roles r ON ar.role_id = r.role_id
+          WHERE a.account_status <> 'DEACTIVATED'
+            AND (? = '' OR r.role_name = ?)
+          ORDER BY a.account_id, r.role_id";
+
+$stmt = $conn->prepare($query);
+$stmt->bind_param("ss", $role, $role);
+$stmt->execute();
+$results = $stmt->get_result();
+
+if ($results->num_rows > 0) {
+    echo "<p>" . $results->num_rows . " records found</p>";
+    echo "<table>";
+    echo "<tr><th>Account ID</th><th>Full Name</th><th>Email</th>"
+       . "<th>Phone Number</th><th>Role</th><th>Account Status</th><th>Action</th></tr>";
+
+    while ($row = $results->fetch_assoc()) {
+        echo "<tr>";
+        foreach (['account_id', 'full_name', 'email', 'phone_number', 'role_name', 'account_status'] as $col) {
+            echo "<td>" . htmlspecialchars($row[$col] ?? '') . "</td>";
+        }
+        echo "<td><form action='membersdelete.php' method='post' "
+           . "onsubmit=\"return confirm('Are you sure you want to delete this member?');\">"
+           . "<input type='hidden' name='account_id' value='" . (int) $row['account_id'] . "'>"
+           . "<input type='submit' name='deleteBtn' value='Delete'>"
+           . "</form></td>";
+        echo "</tr>";
+    }
+    echo "</table>";
+} else {
+    echo "<p>No records found</p>";
+}
+
+$stmt->close();
 mysqli_close($conn);
 ?>
+</div>
+<?php include 'footer.php'; ?>
 </body>
 </html>
