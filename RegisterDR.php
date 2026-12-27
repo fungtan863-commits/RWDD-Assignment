@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $vehicleStatus = 'INACTIVE';
                 $conn->begin_transaction();
                 try {
-                    // Save the account and role
+                    // Save the account and its Login ID together
                     $accountStmt = $conn->prepare(
                         'INSERT INTO accounts (full_name, email, phone_number, password, account_status)
                          VALUES (?, ?, ?, ?, ?)'
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $accountRoleStmt->bind_param('iis', $accountId, $roleId, $loginId);
                     $accountRoleStmt->execute();
 
-                    // Save the driver as pending approval
+                    // Save the driver profile as pending
                     $profileStmt = $conn->prepare(
                         "INSERT INTO driver_profiles
                             (account_id, registration_date, verification_status, approved_by, approved_at)

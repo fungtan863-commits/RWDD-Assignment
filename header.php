@@ -70,7 +70,7 @@
 </style>
 
 <header class="site-header">
-    <a href="profile.php">
+    <a href="Profile.php">
         <img
         class="site-header__profile"
         src="images/user-profile.png"

@@ -243,7 +243,7 @@
                 </svg>
             </button>
 
-            <a class="commuter-header__profile-link" href="profile.php" aria-label="User Profile">
+            <a class="commuter-header__profile-link" href="Profile.php" aria-label="User Profile">
                 <img
                     class="commuter-header__profile"
                     src="images/user-profile.png"
