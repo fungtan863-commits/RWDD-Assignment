@@ -113,7 +113,7 @@
         <hr>
 
             <h2>4. Contact Information</h2>
-            <p><strong>Email:</strong> <a href="mailto:TP100850@mail.apu.edu.my">TP091506@mail.apu.edu.my</a></p>
+            <p><strong>Email:</strong> <a href="mailto:TP100850@mail.apu.edu.my">TP100850@mail.apu.edu.my</a></p>
     <?php include 'footer.php'?>
 </body>
 </html>
