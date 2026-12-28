@@ -303,7 +303,7 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
                     Create new achievements, update existing
                     achievements and remove achievements.
                 </p>
-                <a href="achievements.php">
+                <a href="viewAchievements.php">
                     Manage Achievements
                 </a>
             </article>

@@ -140,7 +140,7 @@
                 <span class="member-id">TP104829</span>
             </a>
 
-            <a class="member-card" href="name4personal.html">
+            <a class="member-card" href="LHMpersonalpage.php">
                 <img class="member-photo" src="images/LHM.png" alt="name4">
                 <span class="member-name">Lai Hin Meng</span>
                 <span class="member-id">TP100850</span>
