@@ -372,7 +372,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <section class="login-card" aria-labelledby="loginHeading">
             <div class="logo-container">
                 <img
-                    src="logo.png"
+                    src="images/logo.png"
                     alt="APU GreenCommute Logo"
                     class="logo-img"
                 >

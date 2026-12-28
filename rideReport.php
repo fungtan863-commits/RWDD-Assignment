@@ -1,6 +1,8 @@
 <?php
-require_once __DIR__ . '/navRole.php'; 
-// session_start();
+// Nothing may be printed before header() below, so the site header is included inside <body>.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Only a logged-in user can see this page.
 if (empty($_SESSION['account_id'])) {
@@ -83,9 +85,9 @@ if (!$ride) {
         .card { background: #F0F8FF; border: 1px solid #d3e6f7; border-radius: 12px; padding: 20px; }
         label { display: block; margin-top: 12px; }
         select, textarea { width: 100%; padding: 10px; font: inherit; border: 1px solid #9bbbd6; border-radius: 8px; background: #fff; }
-        button { width: 100%; margin-top: 16px; padding: 12px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; background: #c11e38; color: #fff; cursor: pointer; }
+        main button { width: 100%; margin-top: 16px; padding: 12px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; background: #c11e38; color: #fff; cursor: pointer; }
         p { font-weight: 600; }
-        a { display: inline-block; margin-top: 16px; color: #16324a; }
+        main a { display: inline-block; margin-top: 16px; color: #16324a; }
 
         /* Mobile view (430px and below) */
         @media (max-width: 430px) {
@@ -96,6 +98,7 @@ if (!$ride) {
     </style>
 </head>
 <body>
+    <?php require_once __DIR__ . '/navRole.php'; ?>
     <main>
         <h1>Ride report</h1>
         <div class="card">
