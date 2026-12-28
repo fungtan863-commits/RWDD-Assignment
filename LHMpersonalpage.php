@@ -100,10 +100,6 @@
                     I enjoy playing video games and achievement hunting completing all of the trophies
                 </li>
                 <li>
-                    <strong></strong><br>
-                    
-                </li>
-                <li>
                     <strong>Listening to Music</strong><br>
                     I enjoy listening to songs from 2010s and new songs that are catchy
                 </li>
