@@ -17,6 +17,113 @@ $adminName = $_SESSION['name'] ?? 'Administrator';
           content="width=device-width, initial-scale=1.0">
     <title>Admin Homepage</title>
     <style>
+    /*Mobile responsive design*/
+    @media screen and (max-width: 430px) {
+
+        /* General page layout */
+        body {
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 12px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        /* Navigation bar */
+        nav {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 5px;
+        }
+
+        nav a {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Main content */
+        main,
+        .container,
+        .content {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        /* Headings */
+        h1 {
+            font-size: 24px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        /* Buttons */
+        button,
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Input fields */
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        footer a {
+            display: block;
+            padding: 5px;
+        }
+    }
+
         :root {
             --bg-page: #1B4332;
             --bg-header: #264653;
