@@ -134,7 +134,7 @@
                 <span class="member-id">TP091506</span>
             </a>
 
-            <a class="member-card" href="name3personal.html">
+            <a class="member-card" href="LKFpersonalpage.php">
                 <img class="member-photo" src="images/LKF.jpg" alt="name3">
                 <span class="member-name">Lai Kah Fatt</span>
                 <span class="member-id">TP104829</span>
