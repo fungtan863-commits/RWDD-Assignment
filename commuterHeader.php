@@ -223,7 +223,7 @@
             <a class="commuter-header__link commuter-header__link--primary" href="viewAchievements.php">Achievements/Badges</a>
             <a class="commuter-header__link" href="totalsaved.php">Total Saved</a>
             <a class="commuter-header__link" href="login.php">Login as Driver</a>
-            <a class="commuter-header__link" href="driver_register.php">Register as Driver</a>
+            <a class="commuter-header__link" href="RegisterDR.php">Register as Driver</a>
             <a class="commuter-header__link" href="aboutus.php">About Us</a>
             <a class="commuter-header__link commuter-header__link--danger" href="signout.php">Sign Out</a>
         </nav>
